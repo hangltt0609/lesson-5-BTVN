@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Reading Analyzer: Cacao Flowchart & Freeze-Drying Diagram</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .reading-font {
+            font-family: 'Merriweather', serif;
+        }
+        /* Hiệu ứng highlight dẫn chứng trong bài đọc */
+        .evidence-highlight {
+            background-color: #fef08a; /* yellow-200 */
+            border-bottom: 2px solid #eab308; /* yellow-500 */
+            padding: 2px 4px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .evidence-active {
+            background-color: #fde047 !important; /* yellow-300 */
+            box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.45);
+            animation: pulseHighlight 1.5s infinite;
+        }
+        @keyframes pulseHighlight {
+            0%, 100% { background-color: #fde047; }
+            50% { background-color: #fef9c3; }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .en-text-container {
+            cursor: text;
+        }
+        #dictPopup {
+            animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(6px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-sky-950 text-white sticky top-0 z-30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col gap-3">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-sky-600 text-xs font-bold px-2.5 py-0.5 rounded uppercase tracking-wider">IELTS Reading • Flowchart & Diagram</span>
+                        <span class="text-sky-200 text-sm">Song ngữ Anh - Việt & Từ điển Double-Click</span>
+                    </div>
+                    <h1 id="mainPassageTitle" class="text-xl sm:text-2xl font-bold mt-1 flex items-center gap-2">
+                        <span>🍫 Bài 1: The Cacao: A Sweet History</span>
+                    </h1>
+                </div>
+                
+                <!-- Toolbar Controls -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="toggleVietBtn" onclick="toggleVietnamese()" class="px-3 py-1.5 bg-sky-800 hover:bg-sky-700 text-sm font-medium rounded-lg transition flex items-center gap-1.5 border border-sky-600">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
+                        <span id="toggleVietText">Ẩn cột Tiếng Việt</span>
+                    </button>
+                    <button id="toggleHighlightBtn" onclick="toggleAllHighlights()" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-950 text-sm font-semibold rounded-lg transition flex items-center gap-1.5 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                        <span id="toggleHighlightText">Hiện tất cả dẫn chứng</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Passage Switcher Tabs (Bài 1 & Bài 2) -->
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-sky-800/70">
+                <span class="text-xs font-semibold uppercase tracking-wider text-sky-300 mr-1">Chọn bài luyện tập:</span>
+                <button id="tab-btn-1" onclick="switchPassage(1)" class="px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-amber-400 text-slate-950 shadow-sm">
+                    <span>🍫 Bài 1: The Cacao: A Sweet History</span>
+                    <span class="text-[11px] bg-slate-900/15 px-2 py-0.5 rounded-full">Flowchart (Q11–14)</span>
+                </button>
+                <button id="tab-btn-2" onclick="switchPassage(2)" class="px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-sky-900/80 text-sky-100 hover:bg-sky-800 border border-sky-700">
+                    <span>🚀 Bài 2: Astronaut ice cream, anyone?</span>
+                    <span class="text-[11px] bg-sky-950/70 px-2 py-0.5 rounded-full">Diagram (Q6–9)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- Section 1: Bilingual Reading Passage -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-100 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <h2 id="passageSubHeader" class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-sky-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        <span>Bài đọc song song Anh - Việt: The Cacao: A Sweet History (Sections A – E)</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Mẹo: <strong>Nhấn đúp (double-click)</strong> vào bất kỳ từ tiếng Anh nào để tra từ điển Anh - Việt, hoặc nhấn <strong>"Tìm dẫn chứng"</strong> ở phần bài tập.</p>
+                </div>
+                <div class="flex items-center gap-4 text-xs font-medium text-slate-600">
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-yellow-200 border border-yellow-500 inline-block"></span> Vùng chứa đáp án</span>
+                </div>
+            </div>
+
+            <!-- Column Headers (Desktop) -->
+            <div id="passageHeader" class="hidden md:grid md:grid-cols-2 bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <div class="px-6 py-3 border-r border-slate-200 text-sky-950">🇬🇧 English Text (Văn bản gốc)</div>
+                <div class="px-6 py-3 text-emerald-900 viet-col">🇻🇳 Vietnamese Translation (Bản dịch sát nghĩa)</div>
+            </div>
+
+            <!-- Passage Content Container -->
+            <div id="passageContainer" class="divide-y divide-slate-200">
+                <!-- Paragraphs injected via JS -->
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Flowchart & Diagram Questions -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200 pb-4 mb-6 gap-4">
+                <div>
+                    <h2 id="quizSectionTitle" class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-sky-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                        <span>Bài tập thực hành: Flowchart Completion (Questions 11–14)</span>
+                    </h2>
+                    <p id="quizInstruction" class="text-sm text-slate-500 mt-1">Complete the flowchart using <span class="font-bold text-rose-600">NO MORE THAN TWO WORDS</span> from the passage for each blank.</p>
+                </div>
+                <div id="scoreBadge" class="hidden px-4 py-2 rounded-xl bg-sky-50 border border-sky-300 text-sky-950 font-bold text-sm">
+                    Điểm số: <span id="scoreValue" class="text-lg text-sky-700">0</span> / <span id="scoreTotal">4</span>
+                </div>
+            </div>
+
+            <!-- PASSAGE 1 EXERCISE CONTAINER: THE CACAO (FLOWCHART Q11-14) -->
+            <div id="exercise-passage-1" class="max-w-2xl mx-auto">
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 shadow-xs">
+                    <div class="mb-5 border-b border-slate-200 pb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-800 bg-sky-100 px-2.5 py-0.5 rounded">Flowchart Completion</span>
+                        <h3 class="font-bold text-slate-900 text-lg mt-1.5">Questions 11–14</h3>
+                        <p class="text-sm text-slate-600">The flow chart below shows the steps in chocolate making.</p>
+                    </div>
+
+                    <!-- Flowchart Box matching the exam layout -->
+                    <div class="bg-white border-2 border-slate-800 rounded-xl p-6 space-y-3 text-slate-900 shadow-sm">
+                        <!-- Step 1: Cacao seeds -->
+                        <div class="font-bold text-base text-sky-950">Cacao seeds</div>
+
+                        <!-- Arrow + Action Q11 -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pl-1 py-1.5 bg-sky-50/50 rounded-lg px-2.5 border border-sky-100">
+                            <div class="flex flex-wrap items-center gap-1.5 text-sm sm:text-base">
+                                <span class="font-bold text-slate-700 mr-1">↓</span>
+                                <span>sorting, cleaning and cooking ridding seeds of their</span>
+                                <span class="inline-flex items-center font-bold text-sky-900">
+                                    (11)
+                                    <input type="text" id="p1-input-q11" autocomplete="off" placeholder="..." 
+                                        class="ml-1.5 px-2.5 py-0.5 w-32 border-b-2 border-sky-600 bg-white text-slate-900 font-semibold rounded-t focus:outline-none focus:border-sky-800 text-center text-sm">
+                                </span>
+                            </div>
+                            <button onclick="locateEvidence(11)" class="text-xs font-medium text-sky-800 bg-sky-100 hover:bg-sky-200 px-2.5 py-1 rounded transition shrink-0">🔍 Dẫn chứng 11</button>
+                        </div>
+                        <div id="p1-feedback-q11" class="text-xs font-bold pl-6"></div>
+
+                        <!-- Intermediate State: Nibs -->
+                        <div class="font-bold text-base text-sky-950 pt-1">Nibs</div>
+
+                        <!-- Arrow + Action: crushing -->
+                        <div class="flex items-center gap-2 pl-1 text-sm sm:text-base text-slate-700">
+                            <span class="font-bold mr-1">↓</span>
+                            <span>crushing</span>
+                        </div>
+
+                        <!-- Intermediate State Q12 -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 py-1.5 bg-sky-50/50 rounded-lg px-2.5 border border-sky-100">
+                            <div class="flex items-center gap-1.5 font-bold text-base text-sky-950">
+                                <span>(12)</span>
+                                <input type="text" id="p1-input-q12" autocomplete="off" placeholder="..." 
+                                    class="px-2.5 py-0.5 w-44 border-b-2 border-sky-600 bg-white text-slate-900 font-semibold rounded-t focus:outline-none focus:border-sky-800 text-center text-sm">
+                            </div>
+                            <button onclick="locateEvidence(12)" class="text-xs font-medium text-sky-800 bg-sky-100 hover:bg-sky-200 px-2.5 py-1 rounded transition shrink-0">🔍 Dẫn chứng 12</button>
+                        </div>
+                        <div id="p1-feedback-q12" class="text-xs font-bold pl-2"></div>
+
+                        <!-- Arrow + Action Q13 -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pl-1 py-1.5 bg-sky-50/50 rounded-lg px-2.5 border border-sky-100">
+                            <div class="flex flex-wrap items-center gap-1.5 text-sm sm:text-base">
+                                <span class="font-bold text-slate-700 mr-1">↓</span>
+                                <span>Add sugar, milk and</span>
+                                <span class="inline-flex items-center font-bold text-sky-900">
+                                    (13)
+                                    <input type="text" id="p1-input-q13" autocomplete="off" placeholder="..." 
+                                        class="ml-1.5 px-2.5 py-0.5 w-36 border-b-2 border-sky-600 bg-white text-slate-900 font-semibold rounded-t focus:outline-none focus:border-sky-800 text-center text-sm">
+                                </span>
+                            </div>
+                            <button onclick="locateEvidence(13)" class="text-xs font-medium text-sky-800 bg-sky-100 hover:bg-sky-200 px-2.5 py-1 rounded transition shrink-0">🔍 Dẫn chứng 13</button>
+                        </div>
+                        <div id="p1-feedback-q13" class="text-xs font-bold pl-6"></div>
+
+                        <!-- Intermediate State: Crumb mixture -->
+                        <div class="font-bold text-base text-sky-950 pt-1">Crumb mixture</div>
+
+                        <!-- Arrow + Action Q14 -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pl-1 py-1.5 bg-sky-50/50 rounded-lg px-2.5 border border-sky-100">
+                            <div class="flex flex-wrap items-center gap-1.5 text-sm sm:text-base">
+                                <span class="font-bold text-slate-700 mr-1">↓</span>
+                                <span>Crush finely then come into a shape in a</span>
+                                <span class="inline-flex items-center font-bold text-sky-900">
+                                    (14)
+                                    <input type="text" id="p1-input-q14" autocomplete="off" placeholder="..." 
+                                        class="ml-1.5 px-2.5 py-0.5 w-32 border-b-2 border-sky-600 bg-white text-slate-900 font-semibold rounded-t focus:outline-none focus:border-sky-800 text-center text-sm">
+                                </span>
+                            </div>
+                            <button onclick="locateEvidence(14)" class="text-xs font-medium text-sky-800 bg-sky-100 hover:bg-sky-200 px-2.5 py-1 rounded transition shrink-0">🔍 Dẫn chứng 14</button>
+                        </div>
+                        <div id="p1-feedback-q14" class="text-xs font-bold pl-6"></div>
+
+                        <!-- Final Product: Chocolate -->
+                        <div class="font-bold text-base text-sky-950 pt-1">Chocolate</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASSAGE 2 EXERCISE CONTAINER: FREEZE-DRYING MACHINE (DIAGRAM Q6-9) -->
+            <div id="exercise-passage-2" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- LEFT COLUMN: Inputs 6 & 7 (Left pointers on Diagram) -->
+                <div class="lg:col-span-3 space-y-5">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-xs">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="inline-flex items-center gap-2 font-bold text-slate-800 text-sm">
+                                <span class="w-6 h-6 rounded-full bg-sky-700 text-white text-xs flex items-center justify-center">6</span>
+                                Buồng chứa vật liệu đông khô
+                            </span>
+                            <button onclick="locateEvidence(6)" class="text-xs text-sky-800 bg-sky-100 hover:bg-sky-200 px-2 py-1 rounded font-medium">🔍 Dẫn chứng 6</button>
+                        </div>
+                        <input type="text" id="p2-input-q6" autocomplete="off" placeholder="Nhập đáp án (6)..." 
+                            class="w-full px-3 py-1.5 border-b-2 border-sky-600 bg-white text-slate-900 font-semibold rounded-t focus:outline-none focus:border-sky-800 text-center text-sm">
+                        <div id="p2-feedback-q6" class="text-xs font-bold mt-1.5"></div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-xs">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="inline-flex items-center gap-2 font-bold text-slate-800 text-sm">
+                                <span class="w-6 h-6 rounded-full bg-amber-600 text-white text-xs flex items-center justify-center">7</span>
+                                Các khay/kệ có bộ phận gia nhiệt
+                            </span>
+                            <button onclick="locateEvidence(7)" class="text-xs text-sky-800 bg-sky-100 hover:bg-sky-200 px-2 py-1 rounded font-medium">🔍 Dẫn chứng 7</button>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <input type="text" id="p2-input-q7" autocomplete="off" placeholder="(7)..." 
+                                class="w-full px-3 py-1.5 border-b-2 border-sky-600 bg-white text-slate-900 font-semibold rounded-t focus:outline-none focus:border-sky-800 text-center text-sm">
+                            <span class="text-xs font-semibold text-slate-600 shrink-0">with heating units</span>
+                        </div>
+                        <div id="p2-feedback-q7" class="text-xs font-bold mt-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- CENTER COLUMN: Simplified Freeze-Drying Machine Diagram (SVG) -->
+                <div class="lg:col-span-6 flex flex-col items-center justify-center bg-sky-50/50 rounded-2xl p-4 sm:p-6 border border-sky-200/80">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-900 bg-sky-100 px-3 py-1 rounded-full mb-3">A simplified freeze-drying machine</span>
+                    <svg viewBox="0 0 540 310" class="w-full max-w-[510px] h-auto drop-shadow-sm">
+                        <defs>
+                            <linearGradient id="metalBox" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f8fafc"/>
+                                <stop offset="100%" stop-color="#cbd5e1"/>
+                            </linearGradient>
+                            <linearGradient id="chamberCyl" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#e2e8f0"/>
+                                <stop offset="50%" stop-color="#ffffff"/>
+                                <stop offset="100%" stop-color="#94a3b8"/>
+                            </linearGradient>
+                            <radialGradient id="doorGrad" cx="40%" cy="40%" r="60%">
+                                <stop offset="0%" stop-color="#94a3b8"/>
+                                <stop offset="100%" stop-color="#475569"/>
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Connecting pipe between Chamber (6) and Condenser Box -->
+                        <rect x="215" y="148" width="45" height="16" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+
+                        <!-- LEFT: Hexagonal/Cylindrical Freeze-drying Chamber (6) -->
+                        <!-- Back Cylinder Body -->
+                        <path d="M135,88 L205,98 C222,102 232,126 232,155 C232,184 222,208 205,212 L135,222 Z" fill="url(#chamberCyl)" stroke="#334155" stroke-width="2"/>
+                        <!-- Front Hexagonal Rim -->
+                        <polygon points="135,82 192,115 192,195 135,228 78,195 78,115" fill="#f1f5f9" stroke="#1e293b" stroke-width="2.5"/>
+                        <!-- Inner Circular Opening -->
+                        <circle cx="135" cy="155" r="48" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+                        
+                        <!-- Shelves (7) inside the circular opening -->
+                        <g stroke="#e2e8f0" stroke-width="3">
+                            <line x1="94" y1="126" x2="176" y2="126"/>
+                            <line x1="89" y1="138" x2="181" y2="138"/>
+                            <line x1="87" y1="150" x2="183" y2="150"/>
+                            <line x1="88" y1="162" x2="182" y2="162"/>
+                            <line x1="91" y1="174" x2="179" y2="174"/>
+                            <line x1="98" y1="186" x2="172" y2="186"/>
+                        </g>
+
+                        <!-- Open Hatch Door on the far left -->
+                        <ellipse cx="52" cy="160" rx="28" ry="44" fill="url(#doorGrad)" stroke="#1e293b" stroke-width="2"/>
+                        <!-- Hinge connecting door to chamber -->
+                        <rect x="74" y="152" width="10" height="14" fill="#334155"/>
+
+                        <!-- Label: door -->
+                        <text x="38" y="88" font-size="13" font-weight="bold" fill="#1e293b">door</text>
+                        <line x1="48" y1="93" x2="52" y2="135" stroke="#1e293b" stroke-width="1.5"/>
+                        <polygon points="52,139 48,130 56,130" fill="#1e293b"/>
+
+                        <!-- RIGHT: Condenser Unit Housing -->
+                        <rect x="255" y="75" width="145" height="175" fill="url(#metalBox)" stroke="#1e293b" stroke-width="2.5"/>
+                        <!-- Inner recessed chamber wall -->
+                        <rect x="267" y="85" width="121" height="153" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+
+                        <!-- Top Box: Refrigerator Compressor (9) -->
+                        <rect x="303" y="38" width="48" height="37" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+                        <line x1="303" y1="48" x2="351" y2="48" stroke="#475569" stroke-width="1.5"/>
+
+                        <!-- Serpentine Freezing Coil (8) inside Condenser Housing -->
+                        <path d="M322,75 L322,95 L344,95 C350,95 350,109 344,109 L312,109 C306,109 306,123 312,123 L344,123 C350,123 350,137 344,137 L312,137 C306,137 306,151 312,151 L344,151 C350,151 350,165 344,165 L312,165 C306,165 306,179 312,179 L344,179 C350,179 350,193 344,193 L312,193 C306,193 306,207 312,207 L332,207 L332,75" 
+                              fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M322,75 L322,95 L344,95 C350,95 350,109 344,109 L312,109 C306,109 306,123 312,123 L344,123 C350,123 350,137 344,137 L312,137 C306,137 306,151 312,151 L344,151 C350,151 350,165 344,165 L312,165 C306,165 306,179 312,179 L344,179 C350,179 350,193 344,193 L312,193 C306,193 306,207 312,207 L332,207 L332,75" 
+                              fill="none" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+                        <!-- Far Right: Vacuum Pump -->
+                        <rect x="400" y="150" width="28" height="14" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+                        <circle cx="445" cy="157" r="22" fill="url(#doorGrad)" stroke="#1e293b" stroke-width="2"/>
+                        <text x="422" y="205" font-size="13" font-weight="bold" fill="#1e293b">vacuum pump</text>
+                        <line x1="455" y1="190" x2="447" y2="164" stroke="#1e293b" stroke-width="1.5"/>
+                        <polygon points="446,160 444,169 452,167" fill="#1e293b"/>
+
+                        <!-- POINTER 6: Freeze-drying chamber -->
+                        <line x1="158" y1="42" x2="188" y2="95" stroke="#0369a1" stroke-width="2"/>
+                        <polygon points="190,99 182,93 189,89" fill="#0369a1"/>
+                        <circle cx="148" cy="34" r="13" fill="#0369a1"/>
+                        <text x="148" y="39" text-anchor="middle" fill="white" font-size="13" font-weight="bold">6</text>
+
+                        <!-- POINTER 7: Shelves with heating units -->
+                        <line x1="88" y1="258" x2="124" y2="177" stroke="#d97706" stroke-width="2"/>
+                        <polygon points="126,173 118,180 126,183" fill="#d97706"/>
+                        <circle cx="80" cy="272" r="13" fill="#d97706"/>
+                        <text x="80" y="277" text-anchor="middle" fill="white" font-size="13" font-weight="bold">7</text>
+                        <text x="98" y="276" font-size="11" font-weight="bold" fill="#475569">with heating units</text>
+
+                        <!-- POINTER 8: Freezing coil -->
+                        <line x1="322" y1="268" x2="322" y2="213" stroke="#0284c7" stroke-width="2"/>
+                        <polygon points="322,209 318,218 326,218" fill="#0284c7"/>
+                        <circle cx="322" cy="283" r="13" fill="#0284c7"/>
+                        <text x="322" y="288" text-anchor="middle" fill="white" font-size="13" font-weight="bold">8</text>
+
+                        <!-- POINTER 9: Refrigerator compressor -->
+                        <line x1="395" y1="30" x2="356" y2="54" stroke="#4f46e5" stroke-width="2"/>
+                        <polygon points="352,56 362,55 358,48" fill="#4f46e5"/>
+                        <circle cx="408" cy="25" r="13" fill="#4f46e5"/>
+                        <text x="408" y="30" text-anchor="middle" fill="white" font-size="13" font-weight="bold">9</text>
+                    </svg>
+                </div>
+
+                <!-- RIGHT COLUMN: Inputs 8 & 9 (Right pointers on Diagram) -->
+                <div class="lg:col-span-3 space-y-5">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-xs">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="inline-flex items-center gap-2 font-bold text-slate-800 text-sm">
+                                <span class="w-6 h-6 rounded-full bg-sky-600 text-white text-xs flex items-center justify-center">8</span>
+                                Ống xoắn làm lạnh ngưng tụ
+                            </span>
+                            <button onclick="locateEvidence(8)" class="text-xs text-sky-800 bg-sky-100 hover:bg-sky-200 px-2 py-1 rounded font-medium">🔍 Dẫn chứng 8</button>
+                        </div>
+                        <input type="text" id="p2-input-q8" autocomplete="off" placeholder="Nhập đáp án (8)..." 
+                            class="w-full px-3 py-1.5 border-b-2 border-sky-600 bg-white text-slate-900 font-semibold rounded-t focus:outline-none focus:border-sky-800 text-center text-sm">
+                        <div id="p2-feedback-q8" class="text-xs font-bold mt-1.5"></div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-xs">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="inline-flex items-center gap-2 font-bold text-slate-800 text-sm">
+                                <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">9</span>
+                                Máy nén làm lạnh phía trên
+                            </span>
+                            <button onclick="locateEvidence(9)" class="text-xs text-sky-800 bg-sky-100 hover:bg-sky-200 px-2 py-1 rounded font-medium">🔍 Dẫn chứng 9</button>
+                        </div>
+                        <input type="text" id="p2-input-q9" autocomplete="off" placeholder="Nhập đáp án (9)..." 
+                            class="w-full px-3 py-1.5 border-b-2 border-sky-600 bg-white text-slate-900 font-semibold rounded-t focus:outline-none focus:border-sky-800 text-center text-sm">
+                        <div id="p2-feedback-q9" class="text-xs font-bold mt-1.5"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-center gap-4">
+                <button onclick="checkAnswers()" class="px-6 py-3 bg-sky-700 hover:bg-sky-800 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Kiểm tra đáp án (Check Answers)
+                </button>
+                <button onclick="showAllAnswers()" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    Xem toàn bộ đáp án
+                </button>
+                <button onclick="resetQuiz()" class="px-5 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl transition flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    Làm lại (Reset)
+                </button>
+            </div>
+        </section>
+
+        <!-- Section 3: Comprehensive Paraphrase & Explanation Table -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-slate-900 to-sky-950 text-white px-6 py-5">
+                <h2 id="tableSectionTitle" class="text-xl font-bold flex items-center gap-2">
+                    <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <span>Bảng Tổng Hợp Paraphrase & Giải Thích Chi Tiết (Bài 1: Questions 11–14)</span>
+                </h2>
+                <p id="tableSectionSubtitle" class="text-slate-300 text-sm mt-1">Phân tích chi tiết các bước sản xuất sô-cô-la trong nhà máy (Section E) đối chiếu với biểu đồ quy trình.</p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold uppercase text-slate-600 tracking-wider">
+                            <th class="py-3.5 px-4 w-16 text-center">Câu</th>
+                            <th class="py-3.5 px-4 w-48">Đáp án chuẩn</th>
+                            <th class="py-3.5 px-4 w-1/4">Thông tin trong Sơ đồ / Quy trình<br><span class="font-normal text-slate-400 normal-case">(Keywords in Flowchart/Diagram)</span></th>
+                            <th class="py-3.5 px-4 w-1/4">Cụm từ Paraphrase trong Bài<br><span class="font-normal text-slate-400 normal-case">(Evidence in Passage)</span></th>
+                            <th class="py-3.5 px-4">Giải thích tư duy & Ngữ pháp<br><span class="font-normal text-slate-400 normal-case">(Why this word fits)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="paraphraseTableBody" class="divide-y divide-slate-200 text-sm">
+                        <!-- Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-6 text-center text-sm mt-12">
+        <p>Công cụ học tập IELTS Reading song ngữ & phân tích Flowchart / Diagram • Tích hợp tra từ điển Anh - Việt.</p>
+    </footer>
+
+    <!-- Custom Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2 text-sm font-medium">
+        <span id="toastMsg">Thông báo</span>
+    </div>
+
+    <!-- Floating English-Vietnamese Dictionary Popup -->
+    <div id="dictPopup" class="hidden fixed z-50 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-sky-300 overflow-hidden text-left">
+        <div class="bg-gradient-to-r from-sky-900 to-slate-900 text-white px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span id="dictWord" class="text-lg font-bold tracking-wide capitalize">word</span>
+                <span id="dictPhonetic" class="text-xs text-sky-200 font-mono">/wɜːd/</span>
+                <button onclick="speakWord()" title="Nghe phát âm" class="p-1.5 bg-sky-700 hover:bg-sky-600 rounded-full transition text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                </button>
+            </div>
+            <button onclick="closeDictPopup()" class="text-sky-200 hover:text-white p-1 rounded-lg transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div id="dictContent" class="p-4 text-sm text-slate-700 max-h-72 overflow-y-auto space-y-2.5">
+            <!-- Nội dung từ điển -->
+        </div>
+    </div>
+
+    <script>
+        // 1. DỮ LIỆU 2 BÀI ĐỌC: BÀI 1 (THE CACAO) & BÀI 2 (ASTRONAUT ICE CREAM / FREEZE-DRYING)
+        let currentPassageId = 1;
+
+        const passagesDB = {
+            1: {
+                headerTitle: "🍫 Bài 1: The Cacao: A Sweet History",
+                subHeader: "Bài đọc song song Anh - Việt: The Cacao: A Sweet History (Sections A – E)",
+                quizTitle: "Bài tập thực hành: Flowchart Completion (Questions 11–14)",
+                quizInstruction: `Complete the flowchart using <span class="font-bold text-rose-600">NO MORE THAN TWO WORDS</span> from the passage for each blank.`,
+                tableTitle: "Bảng Tổng Hợp Paraphrase & Giải Thích Chi Tiết (Bài 1: Questions 11–14)",
+                tableSubtitle: "Phân tích chi tiết các bước sản xuất sô-cô-la trong nhà máy (Section E) đối chiếu với biểu đồ quy trình.",
+                paragraphs: [
+                    {
+                        enTitle: "Section A",
+                        viTitle: "Đoạn A",
+                        enHtml: `Most people today think of chocolate as something sweet to eat or drink that can be easily found in stores around the world. It might surprise you that chocolate was once highly treasured. The tasty secret of the cacao (Kah Kow) tree was discovered 2,000 years ago in the tropical rainforests of the Americas. The story of how chocolate grew from a local Mesoamerican beverage into a global sweet encompasses many cultures and continents.`,
+                        viHtml: `Ngày nay hầu hết mọi người đều nghĩ sô-cô-la là một món ăn hoặc thức uống ngọt ngào có thể dễ dàng tìm thấy ở các cửa hàng trên khắp thế giới. Bạn có thể ngạc nhiên khi biết rằng sô-cô-la từng được trân quý vô cùng. Bí mật thơm ngon của cây ca cao (Kah Kow) được phát hiện cách đây 2.000 năm trong các khu rừng mưa nhiệt đới ở châu Mỹ. Câu chuyện về việc sô-cô-la phát triển từ một thức uống địa phương ở Trung Mỹ thành một món ngọt toàn cầu bao trùm nhiều nền văn hóa và châu lục.`
+                    },
+                    {
+                        enTitle: "Section B",
+                        viTitle: "Đoạn B",
+                        enHtml: `Historians believe the Maya people of Central America first learned to farm cacao plants around two thousand years ago. The Maya took cacao trees from the rainforests and grew them in their gardens. They cooked cacao seeds, then crushed them into a soft paste. They mixed the paste with water and flavorful spices to make an unsweetened chocolate drink. The Maya poured the chocolate drink back and forth between two containers so that the liquid would have a layer of bubbles or foam.<br><br>Cacao and chocolate were an important part of Maya culture. There are often images of cacao plants on Maya buildings and art objects. Ruling families drank chocolate at special ceremonies. And, even poorer members of society could enjoy the drink once in a while. Historians believe that cacao seeds were also used in marriage ceremonies as a sign of the union between a husband and a wife.<br><br>The Aztec culture in current-day Mexico also prized chocolate. But, cacao plants could not grow in the area where the Aztecs lived. So, they traded to get cacao. They even used cacao seeds as a form of money to pay taxes. Chocolate also played a special role in both Maya and Aztec royal and religious events. Priests presented cacao seeds and offerings to the gods and served chocolate drinks during sacred ceremonies. Only the very wealthy in Aztec societies could afford to drink chocolate because cacao was so valuable. The Aztec ruler Montezuma was believed to drink fifty cups of chocolate every day. Some experts believe the word for chocolate came from the Aztec word “xocolatl” which in the Nahuatl language means “bitter water.” Others believe the word “chocolate” was created by combining Mayan and Nahuatl words.`,
+                        viHtml: `Các nhà sử học tin rằng người Maya ở Trung Mỹ lần đầu tiên học cách trồng cây ca cao cách đây khoảng hai nghìn năm. Người Maya lấy cây ca cao từ rừng mưa nhiệt đới về trồng trong vườn của họ. Họ nấu chín hạt ca cao, sau đó nghiền nát thành một hỗn hợp sệt mềm. Họ trộn hỗn hợp sệt này với nước và các loại gia vị thơm để tạo ra một thức uống sô-cô-la không đường. Người Maya rót thức uống sô-cô-la qua lại giữa hai vật chứa để chất lỏng có một lớp bọt khí.<br><br>Ca cao và sô-cô-la là một phần quan trọng trong văn hóa Maya. Thường có hình ảnh cây ca cao trên các tòa nhà và đồ vật nghệ thuật của người Maya. Các gia đình hoàng tộc uống sô-cô-la trong các nghi lễ đặc biệt. Và ngay cả những thành viên nghèo hơn trong xã hội thỉnh thoảng cũng có thể thưởng thức thức uống này. Các nhà sử học tin rằng hạt ca cao cũng được dùng trong lễ cưới như một biểu tượng của sự gắn kết giữa vợ và chồng.<br><br>Nền văn hóa Aztec ở Mexico ngày nay cũng rất coi trọng sô-cô-la. Tuy nhiên, cây ca cao không thể mọc ở khu vực người Aztec sinh sống. Vì vậy, họ đã giao thương để có được ca cao. Họ thậm chí còn dùng hạt ca cao như một dạng tiền tệ để nộp thuế. Sô-cô-la cũng đóng vai trò đặc biệt trong các sự kiện hoàng gia và tôn giáo của cả người Maya lẫn người Aztec. Các tư tế dâng hạt ca cao làm lễ vật cho các vị thần và phục vụ đồ uống sô-cô-la trong các nghi lễ linh thiêng. Chỉ những người cực kỳ giàu có trong xã hội Aztec mới đủ khả năng uống sô-cô-la vì ca cao quá đắt giá. Vị vua Aztec Montezuma được cho là uống năm mươi tách sô-cô-la mỗi ngày. Một số chuyên gia tin rằng từ "chocolate" bắt nguồn từ từ “xocolatl” của người Aztec, trong tiếng Nahuatl có nghĩa là “nước đắng”. Những người khác lại tin rằng từ “chocolate” được tạo ra bằng cách kết hợp các từ tiếng Maya và tiếng Nahuatl.`
+                    },
+                    {
+                        enTitle: "Section C",
+                        viTitle: "Đoạn C",
+                        enHtml: `The explorer Christopher Columbus brought cacao seeds to Spain after his trip to Central America in 1502. But it was the Spanish explorer Hernando de Cortés who understood that chocolate could be a valuable investment. In 1519, Cortés arrived in current-day Mexico. He believed the chocolate drink would become popular with Spaniards. After the Spanish soldiers defeated the Aztec Empire, they were able to seize the supplies of cacao and send them home. Spain later began planting cacao in its colonies in the Americas in order to satisfy the great demand for chocolate. The wealthy people of Spain first enjoyed a sweetened version of the chocolate drink. Later, the popularity of the drink spread throughout Europe. The English, Dutch and French began to plant cacao trees in their own colonies. Chocolate remained a drink that only wealthy people could afford to drink until the eighteenth century. During the period known as the Industrial Revolution, new technologies helped make chocolate less costly to produce.`,
+                        viHtml: `Nhà thám hiểm Christopher Columbus đã mang hạt ca cao về Tây Ban Nha sau chuyến đi đến Trung Mỹ vào năm 1502. Nhưng chính nhà thám hiểm người Tây Ban Nha Hernando de Cortés mới là người hiểu rằng sô-cô-la có thể là một khoản đầu tư giá trị. Năm 1519, Cortés đặt chân đến Mexico ngày nay. Ông tin rằng thức uống sô-cô-la sẽ trở nên phổ biến với người Tây Ban Nha. Sau khi binh lính Tây Ban Nha đánh bại Đế chế Aztec, họ đã tịch thu các nguồn dự trữ ca cao và gửi về nước. Tây Ban Nha sau đó bắt đầu trồng ca cao tại các thuộc địa ở châu Mỹ để đáp ứng nhu cầu lớn về sô-cô-la. Giới thượng lưu Tây Ban Nha là những người đầu tiên thưởng thức phiên bản có đường của thức uống sô-cô-la. Sau đó, sự phổ biến của thức uống này lan rộng khắp châu Âu. Người Anh, Hà Lan và Pháp bắt đầu trồng cây ca cao ở các thuộc địa của riêng họ. Sô-cô-la vẫn là thức uống chỉ giới nhà giàu mới mua nổi cho đến thế kỷ XVIII. Trong thời kỳ được gọi là Cách mạng Công nghiệp, các công nghệ mới đã giúp việc sản xuất sô-cô-la ít tốn kém hơn.`
+                    },
+                    {
+                        enTitle: "Section D",
+                        viTitle: "Đoạn D",
+                        enHtml: `Farmers grow cacao trees in many countries in Africa, Central and South America. The trees grow in the shady areas of the rainforests near the Earth’s equator. But these trees can be difficult to grow. They require an exact amount of water, warmth, soil and protection. After about five years, cacao trees start producing large fruits called pods, which grow near the trunk of the tree. The seeds inside the pods are harvested to make chocolate. There are several kinds of cacao trees. Most of the world’s chocolate is made from the seed of the forastero tree. But farmers can also grow criollo or trinitario cacao plants. Cacao trees grown on farms are much more easily threatened by diseases and insects than wild trees. Growing cacao is very hard work for farmers. They sell their harvest on a futures market. This means that economic conditions beyond their control can affect the amount of money they will earn. Today, chocolate industry officials, activists, and scientists are working with farmers. They are trying to make sure that cacao can be grown in a way that is fair to the farmers and safe for the environment.`,
+                        viHtml: `Nông dân trồng cây ca cao ở nhiều quốc gia tại châu Phi, Trung và Nam Mỹ. Cây mọc ở những khu vực râm mát của rừng mưa nhiệt đới gần đường xích đạo của Trái Đất. Nhưng loài cây này khá khó trồng. Chúng đòi hỏi lượng nước, độ ấm, đất đai và sự che chở chính xác. Sau khoảng năm năm, cây ca cao bắt đầu cho những quả lớn gọi là quả nang (pods), mọc gần thân cây. Hạt bên trong quả được thu hoạch để làm sô-cô-la. Có nhiều giống cây ca cao khác nhau. Phần lớn sô-cô-la trên thế giới được làm từ hạt của cây forastero. Nhưng nông dân cũng có thể trồng các giống ca cao criollo hoặc trinitario. Cây ca cao trồng trong trang trại dễ bị đe dọa bởi sâu bệnh và côn trùng hơn nhiều so với cây mọc hoang. Trồng ca cao là công việc rất vất vả đối với người nông dân. Họ bán vụ mùa của mình trên thị trường kỳ hạn. Điều này có nghĩa là các điều kiện kinh tế nằm ngoài tầm kiểm soát có thể ảnh hưởng đến số tiền họ kiếm được. Ngày nay, các quan chức ngành sô-cô-la, nhà hoạt động xã hội và các nhà khoa học đang hợp tác với nông dân. Họ đang cố gắng đảm bảo ca cao có thể được trồng theo cách công bằng cho nông dân và an toàn cho môi trường.`
+                    },
+                    {
+                        enTitle: "Section E",
+                        viTitle: "Đoạn E",
+                        enHtml: `To become chocolate, cacao seeds go through a long production process in a factory. <span id="ev-11" class="evidence-span">Workers must sort, clean, and cook the seeds. Then they break off the covering of the seeds so that only the inside fruit, or nibs, remain.</span> <span id="ev-12" class="evidence-span">Workers crush the nibs into a soft substance called chocolate liquor.</span> This gets separated into cocoa solids and fat called cocoa butter. <span id="ev-13" class="evidence-span">Chocolate makers have their own special recipes in which they combine chocolate liquor with exact amounts of sugar, milk, and cocoa butter.</span> <span id="ev-14" class="evidence-span">They finely crush this “crumb” mixture in order to make it smooth. The mixture then goes through two more processes before it is shaped into a mold form.</span><br><br>Chocolate making is a big business. The market value of the yearly cacao crop around the world is more than five billion dollars. Chocolate is especially popular in Europe and the United States. For example, in 2005, the United States bought 1.4 billion dollars worth of cocoa products. Each year, Americans eat an average of more than five kilograms of chocolate per person. Speciality shops that sell costly chocolates are also very popular. Many offer chocolate lovers the chance to taste chocolates grown in different areas of the world.`,
+                        viHtml: `Để trở thành sô-cô-la, hạt ca cao phải trải qua một quy trình sản xuất dài trong nhà máy. <span class="evidence-span">Công nhân phải phân loại, làm sạch và nấu chín hạt. Sau đó, họ tách bỏ lớp vỏ bọc bên ngoài của hạt để chỉ còn lại phần nhân bên trong, gọi là ngòi ca cao (nibs).</span> <span class="evidence-span">Công nhân nghiền nát phần nibs thành một chất mềm sệt gọi là sô-cô-la lỏng nguyên chất (chocolate liquor).</span> Chất này được tách thành bột ca cao rắn và chất béo gọi là bơ ca cao. <span class="evidence-span">Các nhà làm sô-cô-la có công thức đặc biệt riêng, trong đó họ kết hợp chocolate liquor với lượng đường, sữa và bơ ca cao chính xác.</span> <span class="evidence-span">Họ nghiền mịn hỗn hợp “vụn” (crumb) này để làm cho nó mịn màng. Hỗn hợp sau đó trải qua thêm hai công đoạn nữa trước khi được tạo hình trong khuôn.</span><br><br>Sản xuất sô-cô-la là một ngành kinh doanh lớn. Giá trị thị trường của vụ mùa ca cao hàng năm trên toàn thế giới lên tới hơn năm tỷ đô la. Sô-cô-la đặc biệt phổ biến ở châu Âu và Hoa Kỳ. Ví dụ, vào năm 2005, Hoa Kỳ đã mua lượng sản phẩm ca cao trị giá 1,4 tỷ đô la. Mỗi năm, người Mỹ ăn trung bình hơn năm kilôgam sô-cô-la mỗi người. Các cửa hàng chuyên doanh bán sô-cô-la đắt tiền cũng rất được ưa chuộng. Nhiều cửa hàng mang đến cho những người yêu sô-cô-la cơ hội nếm thử sô-cô-la được trồng ở các khu vực khác nhau trên thế giới.`
+                    }
+                ],
+                questions: [
+                    {
+                        id: 11,
+                        answers: ["covering"],
+                        displayAnswer: "covering",
+                        qKeyword: "• sorting, cleaning and cooking<br>• ridding seeds of their (11) ___ → Nibs",
+                        pEvidence: "• Workers must sort, clean, and cook the seeds. Then they <strong>break off the covering</strong> of the seeds so that only the inside fruit, or nibs, remain.",
+                        explanation: "<strong>Ngữ pháp:</strong> Sau tính từ sở hữu <em>'their'</em> (của những hạt ca cao) cần một danh từ.<br><strong>Paraphrase:</strong> <em>ridding seeds of their ___</em> (loại bỏ lớp gì đó của hạt) = <em>break off the <strong>covering</strong> of the seeds</em> (tách bỏ lớp vỏ bọc của hạt). Từ cần điền là <strong>covering</strong>."
+                    },
+                    {
+                        id: 12,
+                        answers: ["chocolate liquor"],
+                        displayAnswer: "chocolate liquor",
+                        qKeyword: "• Nibs → crushing → (12) ___",
+                        pEvidence: "• Workers crush the nibs into a soft substance called <strong>chocolate liquor</strong>.",
+                        explanation: "<strong>Giới hạn từ:</strong> Tối đa 2 từ (NO MORE THAN TWO WORDS).<br><strong>Quy trình:</strong> Sau bước nghiền nát phần nhân <em>Nibs</em> (crushing), sản phẩm thu được là một chất sệt mềm có tên gọi trong đoạn E là <strong>chocolate liquor</strong> (2 từ)."
+                    },
+                    {
+                        id: 13,
+                        answers: ["cocoa butter"],
+                        displayAnswer: "cocoa butter",
+                        qKeyword: "• Add sugar, milk and (13) ___ → Crumb mixture",
+                        pEvidence: "• combine chocolate liquor with exact amounts of sugar, milk, and <strong>cocoa butter</strong>. They finely crush this “crumb” mixture...",
+                        explanation: "<strong>Giới hạn từ:</strong> Tối đa 2 từ.<br><strong>Paraphrase:</strong> <em>Add sugar, milk and ___</em> = <em>combine chocolate liquor with exact amounts of sugar, milk, and <strong>cocoa butter</strong></em>. Thành phần thứ 3 được thêm vào để tạo ra hỗn hợp crumb là <strong>cocoa butter</strong> (bơ ca cao)."
+                    },
+                    {
+                        id: 14,
+                        answers: ["mold", "mold form", "mould", "mould form"],
+                        displayAnswer: "mold / mold form",
+                        qKeyword: "• Crush finely then come into a shape in a (14) ___ → Chocolate",
+                        pEvidence: "• They finely crush this “crumb” mixture... before it is shaped into a <strong>mold form</strong> (hoặc <strong>mold</strong>).",
+                        explanation: "<strong>Giới hạn từ:</strong> Tối đa 2 từ.<br><strong>Ngữ pháp:</strong> Sau mạo từ <em>'a'</em> cần một danh từ/cụm danh từ.<br><strong>Paraphrase:</strong> <em>come into a shape in a ___</em> = <em>shaped into a <strong>mold form</strong></em> (được tạo hình trong khuôn). Điền <strong>mold</strong> (1 từ) hoặc <strong>mold form</strong> (2 từ) đều đúng chuẩn theo văn bản."
+                    }
+                ]
+            },
+            2: {
+                headerTitle: "🚀 Bài 2: Astronaut ice cream, anyone?",
+                subHeader: "Bài đọc song song Anh - Việt: Astronaut ice cream, anyone? (Freeze-Drying Machine)",
+                quizTitle: "Bài tập thực hành: Diagram Labelling (Questions 6–9)",
+                quizInstruction: `Label the diagram below. Choose <span class="font-bold text-rose-600">NO MORE THAN TWO WORDS</span> from the passage for each answer.`,
+                tableTitle: "Bảng Tổng Hợp Paraphrase & Giải Thích Chi Tiết (Bài 2: Questions 6–9)",
+                tableSubtitle: "Phân tích chi tiết cấu tạo máy sấy thăng hoa (A simplified freeze-drying machine) đối chiếu với văn bản.",
+                paragraphs: [
+                    {
+                        enTitle: "Paragraph 1–2 (Introduction & Purposes)",
+                        viTitle: "Đoạn 1–2 (Giới thiệu & Mục đích của sấy thăng hoa)",
+                        enHtml: `Freeze-drying is a technique that can help to provide food for astronauts. But it also has other applications nearer home.<br><br>Freeze-drying is a method of preserving food for a very long period of time. A freeze-dried meal can be stored for years, and when needed, it can be restored almost to its original state simply by adding hot water. This process involves removing almost all of the water from a material, such as food, while keeping the rest of the material largely intact.<br><br>There are two main purposes of freeze-drying: to preserve food and to reduce its weight. Removing water from food prevents spoilage, because microorganisms such as bacteria cannot survive without moisture. In addition, the natural enzymes found in food require water to cause ripening, so removing water also stops this process. Furthermore, since most food consists largely of water, some fruits contain more than 80% water, freeze-drying significantly reduces its weight, making it easier to transport. This is why freeze-dried food is widely used by the military, camping-supply companies, and even NASA for use on spacecraft. The technique is also applied to other materials, such as pharmaceuticals, biological samples, and manuscripts that have suffered water damage.`,
+                        viHtml: `Sấy thăng hoa (freeze-drying) là một kỹ thuật có thể giúp cung cấp thực phẩm cho các phi hành gia. Nhưng nó cũng có những ứng dụng khác gần gũi hơn với đời sống.<br><br>Sấy thăng hoa là phương pháp bảo quản thực phẩm trong một khoảng thời gian rất dài. Một bữa ăn sấy thăng hoa có thể được lưu trữ trong nhiều năm, và khi cần, nó có thể được phục hồi gần như nguyên trạng chỉ bằng cách thêm nước nóng. Quá trình này bao gồm việc loại bỏ gần như toàn bộ nước ra khỏi vật liệu, chẳng hạn như thực phẩm, trong khi vẫn giữ nguyên vẹn phần lớn cấu trúc còn lại của vật liệu.<br><br>Có hai mục đích chính của sấy thăng hoa: bảo quản thực phẩm và giảm trọng lượng của nó. Loại bỏ nước khỏi thực phẩm giúp ngăn ngừa hư hỏng, vì các vi sinh vật như vi khuẩn không thể tồn tại nếu thiếu độ ẩm. Ngoài ra, các enzyme tự nhiên có trong thực phẩm cần nước để gây ra quá trình chín/phân hủy, nên việc tách nước cũng làm dừng quá trình này. Hơn nữa, vì hầu hết thực phẩm chứa phần lớn là nước (một số trái cây chứa hơn 80% nước), sấy thăng hoa làm giảm đáng kể trọng lượng của chúng, giúp vận chuyển dễ dàng hơn. Đây là lý do thực phẩm sấy thăng hoa được quân đội, các công ty đồ cắm trại và thậm chí cả NASA sử dụng rộng rãi trên tàu vũ trụ. Kỹ thuật này cũng được áp dụng cho các vật liệu khác như dược phẩm, mẫu sinh học và các bản thảo cổ bị hư hại do nước.`
+                    },
+                    {
+                        enTitle: "Paragraph 3–4 (Sublimation Principle)",
+                        viTitle: "Đoạn 3–4 (Khác biệt & Nguyên lý thăng hoa)",
+                        enHtml: `Freeze-drying differs from ordinary drying in one important way: it is able to remove nearly all the water from a material, whereas ordinary drying can only remove 90–95%. As a result, damage caused by bacteria and enzymes can be almost completely prevented, rather than merely slowed down. Moreover, because the structure of the material remains largely unchanged, it can later be restored without losing its original quality.<br><br>This process is possible due to a phenomenon called sublimation, in which a solid changes directly into a gas without passing through a liquid state. In the case of freeze-drying, solid water (ice) is converted directly into water vapour. This occurs when the temperature is high enough for ice to melt, but the atmospheric pressure is too low, below 0.06 atmospheres (ATM), for a liquid to form.`,
+                        viHtml: `Sấy thăng hoa khác với phương pháp sấy khô thông thường ở một điểm quan trọng: nó có thể loại bỏ gần như toàn bộ nước khỏi vật liệu, trong khi sấy thông thường chỉ loại bỏ được 90–95%. Kết quả là, hư hại do vi khuẩn và enzyme gây ra có thể được ngăn chặn gần như hoàn toàn, thay vì chỉ làm chậm lại. Hơn nữa, vì cấu trúc của vật liệu phần lớn không thay đổi, nó có thể được phục hồi sau đó mà không làm mất đi chất lượng ban đầu.<br><br>Quá trình này thực hiện được nhờ một hiện tượng gọi là sự thăng hoa (sublimation), trong đó chất rắn chuyển trực tiếp thành chất khí mà không đi qua trạng thái lỏng. Trong trường hợp sấy thăng hoa, nước ở thể rắn (băng/đá) được chuyển trực tiếp thành hơi nước. Điều này xảy ra khi nhiệt độ đủ cao để băng tan chảy, nhưng áp suất khí quyển lại quá thấp, dưới 0,06 atmôtphe (ATM), khiến chất lỏng không thể hình thành.`
+                    },
+                    {
+                        enTitle: "Paragraph 5–7 (How a Freeze-Drying Machine Works)",
+                        viTitle: "Đoạn 5–7 (Cấu tạo & Nguyên lý hoạt động của máy sấy thăng hoa)",
+                        enHtml: `A freeze-drying machine works according to this principle. <span id="ev-6" class="evidence-span"><span id="ev-8" class="evidence-span"><span id="ev-9" class="evidence-span">First, the material is placed inside a freeze-drying chamber, which is connected to a freezing coil and a refrigerator compressor.</span></span></span> Once the chamber is sealed, the compressor lowers the temperature inside, causing the material to freeze completely.<br><br><span id="ev-7" class="evidence-span">Next, a vacuum pump removes air from the chamber, reducing the atmospheric pressure to below 0.06 ATM. Heating units then supply a small amount of heat to the shelves that hold the material.</span> Because the pressure inside the chamber is extremely low, the ice changes directly into water vapour, skipping the liquid phase entirely.<br><br>This water vapour then leaves the chamber and passes the freezing coil, where it condenses back into solid ice, in the same way that frost forms on a cold surface. This process may take several hours, or even days, in order to prevent the material from overheating.`,
+                        viHtml: `Máy sấy thăng hoa hoạt động theo nguyên lý này. <span class="evidence-span">Đầu tiên, vật liệu được đặt bên trong một buồng sấy thăng hoa (freeze-drying chamber), buồng này được kết nối với một ống xoắn làm lạnh (freezing coil) và một máy nén làm lạnh (refrigerator compressor).</span> Sau khi buồng được đóng kín, máy nén hạ nhiệt độ bên trong xuống, làm cho vật liệu đóng băng hoàn toàn.<br><br><span class="evidence-span">Tiếp theo, một máy bơm chân không hút không khí ra khỏi buồng, làm giảm áp suất khí quyển xuống dưới 0,06 ATM. Các bộ phận gia nhiệt sau đó cung cấp một lượng nhiệt nhỏ cho các khay/kệ (shelves) chứa vật liệu.</span> Vì áp suất bên trong buồng cực kỳ thấp, băng chuyển trực tiếp thành hơi nước, bỏ qua hoàn toàn pha lỏng.<br><br>Hơi nước này sau đó rời khỏi buồng và đi qua ống xoắn làm lạnh, nơi nó ngưng tụ trở lại thành băng rắn, giống như cách sương muối hình thành trên bề mặt lạnh. Quá trình này có thể mất vài giờ, hoặc thậm chí vài ngày, để ngăn vật liệu bị quá nhiệt.`
+                    },
+                    {
+                        enTitle: "Paragraph 8–9 (Packaging & Ancient History)",
+                        viTitle: "Đoạn 8–9 (Đóng gói & Lịch sử thời cổ đại)",
+                        enHtml: `Once the material has dried sufficiently, it is sealed in a moisture-free package, allowing it to be stored for years without deteriorating. It can later be restored to its original form with the addition of a small amount of hot water.<br><br>Freeze-drying is not a modern invention. In fact, the ancient Inca people of Peru made use of the extremely cold temperatures and low air pressure found at high altitudes in the Andes to preserve food long before freeze-drying machines were developed.`,
+                        viHtml: `Khi vật liệu đã khô đủ độ, nó được niêm phong trong một gói chống ẩm, cho phép bảo quản trong nhiều năm mà không bị hư hỏng. Sau đó, nó có thể được phục hồi về hình dạng ban đầu bằng cách thêm một lượng nhỏ nước nóng.<br><br>Sấy thăng hoa không phải là một phát minh hiện đại. Trên thực tế, người Inca cổ đại ở Peru đã tận dụng nhiệt độ cực lạnh và áp suất không khí thấp ở vùng núi cao Andes để bảo quản thực phẩm từ rất lâu trước khi máy sấy thăng hoa được phát triển.`
+                    }
+                ],
+                questions: [
+                    {
+                        id: 6,
+                        answers: ["freeze-drying chamber", "freezedrying chamber", "chamber"],
+                        displayAnswer: "freeze-drying chamber",
+                        qKeyword: "• Mũi tên số 6 chỉ vào khoang hình trụ nằm bên trái có cánh cửa mở ('door')",
+                        pEvidence: "• First, the material is placed inside a <strong>freeze-drying chamber</strong>, which is connected to a freezing coil and a refrigerator compressor.",
+                        explanation: "<strong>Giới hạn từ:</strong> Tối đa 2 từ (từ có gạch nối <em>freeze-drying</em> được tính là 1 từ trong IELTS).<br><strong>Vị trí trên sơ đồ:</strong> Mũi tên số 6 chỉ vào khoang chứa vật liệu có cánh cửa mở ở bên trái. Đoạn 5 gọi đây là <em>'a <strong>freeze-drying chamber</strong>'</em>. Đáp án chuẩn 2 từ là <strong>freeze-drying chamber</strong> (hoặc <strong>chamber</strong>)."
+                    },
+                    {
+                        id: 7,
+                        answers: ["shelves"],
+                        displayAnswer: "shelves",
+                        qKeyword: "• 7 ............... with heating units (Mũi tên chỉ vào các thanh ngang xếp tầng bên trong buồng)",
+                        pEvidence: "• Heating units then supply a small amount of heat to the <strong>shelves</strong> that hold the material.",
+                        explanation: "<strong>Ngữ pháp:</strong> Cụm từ trên sơ đồ là <em>'[7] with heating units'</em>, cần một danh từ chỉ bộ phận được gắn với bộ phận gia nhiệt.<br><strong>Paraphrase:</strong> <em>Heating units ... supply heat to the <strong>shelves</strong></em> = <em><strong>shelves</strong> with heating units</em> (các khay/kệ có bộ phận gia nhiệt). Từ cần điền là <strong>shelves</strong>."
+                    },
+                    {
+                        id: 8,
+                        answers: ["freezing coil"],
+                        displayAnswer: "freezing coil",
+                        qKeyword: "• Mũi tên số 8 chỉ vào đường ống uốn lượn hình ruột gà nằm bên trong hộp bên phải",
+                        pEvidence: "• connected to a <strong>freezing coil</strong>... passes the <strong>freezing coil</strong>, where it condenses back into solid ice",
+                        explanation: "<strong>Giới hạn từ:</strong> Tối đa 2 từ.<br><strong>Vị trí trên sơ đồ:</strong> Mũi tên số 8 chỉ thẳng vào ống xoắn hình ruột gà giúp hơi nước ngưng tụ thành băng. Đoạn 5 & 7 gọi bộ phận này là <strong>freezing coil</strong> (ống xoắn làm lạnh)."
+                    },
+                    {
+                        id: 9,
+                        answers: ["refrigerator compressor"],
+                        displayAnswer: "refrigerator compressor",
+                        qKeyword: "• Mũi tên số 9 chỉ vào khối hộp nhỏ nằm trên đỉnh của khoang chứa ống xoắn",
+                        pEvidence: "• which is connected to a freezing coil and a <strong>refrigerator compressor</strong>.",
+                        explanation: "<strong>Giới hạn từ:</strong> Tối đa 2 từ.<br><strong>Vị trí trên sơ đồ:</strong> Trong câu <em>'connected to a freezing coil and a <strong>refrigerator compressor</strong>'</em>, hai bộ phận được kết nối với buồng sấy là ống xoắn làm lạnh (số 8) và khối máy nén gắn phía trên (số 9). Đáp án 2 từ chính xác là <strong>refrigerator compressor</strong>."
+                    }
+                ]
+            }
+        };
+
+        // 2. KHỞI TẠO & CHUYỂN ĐỔI BÀI ĐỌC
+        document.addEventListener("DOMContentLoaded", () => {
+            switchPassage(2); // Mở mặc định Bài 2 (Astronaut ice cream / Freeze-drying) hoặc học viên bấm chọn Bài 1
+            initDictionaryFeature();
+        });
+
+        function switchPassage(passageId) {
+            currentPassageId = passageId;
+            const data = passagesDB[passageId];
+
+            // Cập nhật trạng thái nút Tab
+            [1, 2].forEach(id => {
+                const btn = document.getElementById(`tab-btn-${id}`);
+                if (id === passageId) {
+                    btn.className = "px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-amber-400 text-slate-950 shadow-sm";
+                } else {
+                    btn.className = "px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-sky-900/80 text-sky-100 hover:bg-sky-800 border border-sky-700";
+                }
+            });
+
+            // Cập nhật tiêu đề & hướng dẫn
+            document.getElementById("mainPassageTitle").innerHTML = `<span>${data.headerTitle}</span>`;
+            document.getElementById("passageSubHeader").querySelector("span").textContent = data.subHeader;
+            document.getElementById("quizSectionTitle").querySelector("span").textContent = data.quizTitle;
+            document.getElementById("quizInstruction").innerHTML = data.quizInstruction;
+            document.getElementById("tableSectionTitle").querySelector("span").textContent = data.tableTitle;
+            document.getElementById("tableSectionSubtitle").textContent = data.tableSubtitle;
+
+            // Ẩn/Hiện khung bài tập tương ứng
+            const ex1 = document.getElementById("exercise-passage-1");
+            const ex2 = document.getElementById("exercise-passage-2");
+
+            if (passageId === 1) {
+                ex1.classList.remove("hidden");
+                ex2.classList.add("hidden");
+                ex2.classList.remove("grid");
+            } else {
+                ex1.classList.add("hidden");
+                ex2.classList.remove("hidden");
+                ex2.classList.add("grid");
+            }
+
+            // Ẩn huy hiệu điểm & đóng popup từ điển
+            document.getElementById("scoreBadge").classList.add("hidden");
+            closeDictPopup();
+
+            // Render lại bài đọc & bảng Paraphrase
+            renderPassage();
+            renderParaphraseTable();
+
+            // Giữ nguyên trạng thái ẩn/hiện tiếng Việt và highlight hiện tại
+            applyVietnameseVisibility();
+            applyHighlightState();
+        }
+
+        // Render 2 cột song song Anh - Việt
+        function renderPassage() {
+            const container = document.getElementById("passageContainer");
+            const paragraphs = passagesDB[currentPassageId].paragraphs;
+            container.innerHTML = paragraphs.map(item => `
+                <div class="grid grid-cols-1 md:grid-cols-2 transition-colors hover:bg-slate-50/70">
+                    <!-- English Column -->
+                    <div class="p-6 md:border-r border-slate-200 reading-font en-text-container">
+                        <h3 class="font-sans font-bold text-sky-950 text-base mb-2">${item.enTitle}</h3>
+                        <p class="text-slate-700 text-[15px] leading-relaxed">${item.enHtml}</p>
+                    </div>
+                    <!-- Vietnamese Column -->
+                    <div class="p-6 bg-emerald-50/20 md:bg-transparent viet-col border-t md:border-t-0 border-dashed border-slate-200">
+                        <h3 class="font-bold text-emerald-800 text-base mb-2">${item.viTitle}</h3>
+                        <p class="text-slate-600 text-[15px] leading-relaxed">${item.viHtml}</p>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Render Bảng tổng hợp Paraphrase
+        function renderParaphraseTable() {
+            const tbody = document.getElementById("paraphraseTableBody");
+            const questions = passagesDB[currentPassageId].questions;
+            tbody.innerHTML = questions.map(q => `
+                <tr class="hover:bg-slate-50 transition" id="table-row-${q.id}">
+                    <td class="py-4 px-4 text-center font-bold text-slate-700">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-sky-100 text-sky-900 text-xs">${q.id}</span>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 font-bold text-xs border border-emerald-200">
+                            ${q.displayAnswer}
+                        </span>
+                        <button onclick="locateEvidence(${q.id})" class="mt-1.5 block text-[11px] text-sky-800 hover:underline font-medium">
+                            ↑ Xem trên bài đọc
+                        </button>
+                    </td>
+                    <td class="py-4 px-4 text-slate-600 leading-relaxed text-xs sm:text-sm">${q.qKeyword}</td>
+                    <td class="py-4 px-4 text-slate-800 bg-amber-50/40 leading-relaxed text-xs sm:text-sm">${q.pEvidence}</td>
+                    <td class="py-4 px-4 text-slate-700 leading-relaxed text-xs sm:text-sm">${q.explanation}</td>
+                </tr>
+            `).join("");
+        }
+
+        // 3. CÁC CHỨC NĂNG TƯƠNG TÁC
+        let isVietVisible = true;
+        function toggleVietnamese() {
+            isVietVisible = !isVietVisible;
+            applyVietnameseVisibility();
+        }
+
+        function applyVietnameseVisibility() {
+            const vietCols = document.querySelectorAll(".viet-col");
+            const passageHeader = document.getElementById("passageHeader");
+            const toggleText = document.getElementById("toggleVietText");
+
+            vietCols.forEach(col => {
+                col.style.display = isVietVisible ? "" : "none";
+            });
+
+            const rows = document.querySelectorAll("#passageContainer > div");
+            rows.forEach(row => {
+                if (isVietVisible) {
+                    row.classList.add("md:grid-cols-2");
+                    row.classList.remove("md:grid-cols-1");
+                } else {
+                    row.classList.remove("md:grid-cols-2");
+                    row.classList.add("md:grid-cols-1");
+                }
+            });
+
+            if (isVietVisible) {
+                passageHeader.classList.add("md:grid-cols-2");
+                passageHeader.classList.remove("md:grid-cols-1");
+                toggleText.textContent = "Ẩn cột Tiếng Việt";
+            } else {
+                passageHeader.classList.remove("md:grid-cols-2");
+                passageHeader.classList.add("md:grid-cols-1");
+                toggleText.textContent = "Hiện cột Tiếng Việt";
+            }
+        }
+
+        let allHighlighted = false;
+        function toggleAllHighlights() {
+            allHighlighted = !allHighlighted;
+            applyHighlightState();
+        }
+
+        function applyHighlightState() {
+            const spans = document.querySelectorAll(".evidence-span");
+            const btnText = document.getElementById("toggleHighlightText");
+
+            spans.forEach(span => {
+                if (allHighlighted) {
+                    span.classList.add("evidence-highlight");
+                } else {
+                    span.classList.remove("evidence-highlight", "evidence-active");
+                }
+            });
+
+            btnText.textContent = allHighlighted ? "Tắt tô sáng dẫn chứng" : "Hiện tất cả dẫn chứng";
+        }
+
+        // Cuộn tới và nhấp nháy dẫn chứng của từng câu hỏi
+        function locateEvidence(qId) {
+            document.querySelectorAll(".evidence-active").forEach(el => {
+                el.classList.remove("evidence-active");
+            });
+
+            const target = document.getElementById(`ev-${qId}`);
+            if (target) {
+                target.classList.add("evidence-highlight", "evidence-active");
+                target.scrollIntoView({ behavior: "smooth", block: "center" });
+                showToast(`Đã định vị dẫn chứng cho Câu ${qId} trên bài đọc!`);
+            }
+        }
+
+        // Chấm điểm bài làm
+        function checkAnswers() {
+            const questions = passagesDB[currentPassageId].questions;
+            let score = 0;
+            questions.forEach(q => {
+                const input = document.getElementById(`p${currentPassageId}-input-q${q.id}`);
+                const feedback = document.getElementById(`p${currentPassageId}-feedback-q${q.id}`);
+                const userVal = input.value.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ");
+
+                const normalizedAnswers = q.answers.map(a => a.toLowerCase().replace(/[’']/g, "'"));
+                const isCorrect = normalizedAnswers.includes(userVal);
+
+                input.classList.remove("border-sky-600", "border-emerald-500", "border-rose-500", "bg-emerald-50", "bg-rose-50");
+
+                if (isCorrect) {
+                    score++;
+                    input.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-900");
+                    feedback.innerHTML = `<span class="text-emerald-600">✓ Chính xác!</span>`;
+                } else {
+                    input.classList.add("border-rose-500", "bg-rose-50", "text-rose-900");
+                    feedback.innerHTML = `<span class="text-rose-600">✗ Chưa đúng (Đáp án: ${q.answers[0]})</span>`;
+                }
+            });
+
+            const scoreBadge = document.getElementById("scoreBadge");
+            const scoreValue = document.getElementById("scoreValue");
+            const scoreTotal = document.getElementById("scoreTotal");
+            scoreValue.textContent = score;
+            scoreTotal.textContent = questions.length;
+            scoreBadge.classList.remove("hidden");
+            showToast(`Bạn đã trả lời đúng ${score}/${questions.length} câu!`);
+        }
+
+        // Hiển thị toàn bộ đáp án
+        function showAllAnswers() {
+            const questions = passagesDB[currentPassageId].questions;
+            questions.forEach(q => {
+                const input = document.getElementById(`p${currentPassageId}-input-q${q.id}`);
+                const feedback = document.getElementById(`p${currentPassageId}-feedback-q${q.id}`);
+                input.value = q.answers[0];
+                input.classList.remove("border-sky-600", "border-rose-500", "bg-rose-50");
+                input.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-900");
+                feedback.innerHTML = `<span class="text-emerald-600">✓ Đã điền đáp án</span>`;
+            });
+            showToast("Đã hiển thị toàn bộ đáp án chuẩn!");
+        }
+
+        // Làm lại từ đầu
+        function resetQuiz() {
+            const questions = passagesDB[currentPassageId].questions;
+            questions.forEach(q => {
+                const input = document.getElementById(`p${currentPassageId}-input-q${q.id}`);
+                const feedback = document.getElementById(`p${currentPassageId}-feedback-q${q.id}`);
+                input.value = "";
+                input.classList.remove("border-emerald-500", "border-rose-500", "bg-emerald-50", "bg-rose-50", "text-emerald-900", "text-rose-900");
+                input.classList.add("border-sky-600");
+                feedback.innerHTML = "";
+            });
+            document.getElementById("scoreBadge").classList.add("hidden");
+            showToast("Đã xóa toàn bộ câu trả lời để làm lại.");
+        }
+
+        // Hiển thị thông báo góc màn hình
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toastMsg");
+            toastMsg.textContent = message;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 3000);
+        }
+
+        // 4. TÍNH NĂNG TRA TỪ ĐIỂN ANH - VIỆT KHI NHẤN ĐÚP (DOUBLE-CLICK)
+        const localIeltsDict = {
+            // Từ vựng Bài 1: The Cacao: A Sweet History
+            "treasured": { phonetic: "/ˈtreʒəd/", pos: "tính từ / động từ", meaning: "được trân quý, quý giá", example: "Chocolate was once highly treasured." },
+            "beverage": { phonetic: "/ˈbevərɪdʒ/", pos: "danh từ (n)", meaning: "thức uống, đồ uống", example: "Chocolate grew from a local Mesoamerican beverage into a global sweet." },
+            "encompasses": { phonetic: "/ɪnˈkʌmpəsɪz/", pos: "động từ (v)", meaning: "bao gồm, bao trùm", example: "The story encompasses many cultures and continents." },
+            "crushed": { phonetic: "/krʌʃt/", pos: "động từ (V-ed)", meaning: "nghiền nát, ép nát", example: "They cooked cacao seeds, then crushed them into a soft paste." },
+            "paste": { phonetic: "/peɪst/", pos: "danh từ (n)", meaning: "hỗn hợp sệt, bột nhão", example: "They mixed the paste with water and spices." },
+            "prized": { phonetic: "/praɪzd/", pos: "động từ / tính từ", meaning: "coi trọng, đánh giá cao, quý giá", example: "The Aztec culture also prized chocolate." },
+            "sacred": { phonetic: "/ˈseɪkrɪd/", pos: "tính từ (adj)", meaning: "linh thiêng, thiêng liêng", example: "Priests served chocolate drinks during sacred ceremonies." },
+            "seize": { phonetic: "/siːz/", pos: "động từ (v)", meaning: "tịch thu, chiếm lấy", example: "Spanish soldiers were able to seize the supplies of cacao." },
+            "colonies": { phonetic: "/ˈkɒləniz/", pos: "danh từ số nhiều (n)", meaning: "các thuộc địa", example: "Spain began planting cacao in its colonies in the Americas." },
+            "equator": { phonetic: "/ɪˈkweɪtə(r)/", pos: "danh từ (n)", meaning: "đường xích đạo", example: "Cacao trees grow near the Earth's equator." },
+            "pods": { phonetic: "/pɒdz/", pos: "danh từ số nhiều (n)", meaning: "quả nang (vỏ quả dài chứa hạt bên trong)", example: "Cacao trees start producing large fruits called pods." },
+            "trunk": { phonetic: "/trʌŋk/", pos: "danh từ (n)", meaning: "thân cây", example: "Pods grow near the trunk of the tree." },
+            "nibs": { phonetic: "/nɪbz/", pos: "danh từ số nhiều (n)", meaning: "ngòi ca cao (phần nhân bên trong hạt ca cao đã tách vỏ)", example: "Only the inside fruit, or nibs, remain." },
+            "liquor": { phonetic: "/ˈlɪkə(r)/", pos: "danh từ (n)", meaning: "chất lỏng sệt (chocolate liquor: sô-cô-la lỏng nguyên chất)", example: "Workers crush the nibs into chocolate liquor." },
+            "crumb": { phonetic: "/krʌm/", pos: "danh từ (n)", meaning: "vụn nhỏ (hỗn hợp vụn sô-cô-la trước khi nghiền mịn)", example: "They finely crush this 'crumb' mixture to make it smooth." },
+            "mold": { phonetic: "/məʊld/", pos: "danh từ (n)", meaning: "cái khuôn (để đúc hình)", example: "The mixture is shaped into a mold form." },
+
+            // Từ vựng Bài 2: Astronaut ice cream, anyone? (Freeze-drying)
+            "freeze-drying": { phonetic: "/ˈfriːz draɪɪŋ/", pos: "danh từ (n)", meaning: "kỹ thuật sấy thăng hoa / sấy đông khô", example: "Freeze-drying is a method of preserving food for a very long period." },
+            "preserving": { phonetic: "/prɪˈzɜːvɪŋ/", pos: "động từ (V-ing)", meaning: "bảo quản, giữ gìn", example: "Freeze-drying is a method of preserving food." },
+            "restored": { phonetic: "/rɪˈstɔːd/", pos: "động từ (V-ed)", meaning: "được phục hồi về trạng thái ban đầu", example: "It can be restored almost to its original state by adding hot water." },
+            "intact": { phonetic: "/ɪnˈtækt/", pos: "tính từ (adj)", meaning: "nguyên vẹn, không bị hư hại", example: "Keeping the rest of the material largely intact." },
+            "spoilage": { phonetic: "/ˈspɔɪlɪdʒ/", pos: "danh từ (n)", meaning: "sự hư hỏng, ôi thiu (của thực phẩm)", example: "Removing water from food prevents spoilage." },
+            "microorganisms": { phonetic: "/ˌmaɪkrəʊˈɔːɡənɪzəmz/", pos: "danh từ số nhiều (n)", meaning: "vi sinh vật", example: "Microorganisms such as bacteria cannot survive without moisture." },
+            "moisture": { phonetic: "/ˈmɔɪstʃə(r)/", pos: "danh từ (n)", meaning: "độ ẩm, hơi ẩm", example: "Bacteria cannot survive without moisture." },
+            "ripening": { phonetic: "/ˈraɪpənɪŋ/", pos: "danh từ (n)", meaning: "quá trình chín (của trái cây/thực phẩm)", example: "Natural enzymes require water to cause ripening." },
+            "pharmaceuticals": { phonetic: "/ˌfɑːməˈsuːtɪklz/", pos: "danh từ số nhiều (n)", meaning: "dược phẩm, thuốc men", example: "The technique is also applied to pharmaceuticals." },
+            "manuscripts": { phonetic: "/ˈmænjuskrɪpts/", pos: "danh từ số nhiều (n)", meaning: "bản thảo viết tay, tài liệu cổ", example: "Applied to manuscripts that have suffered water damage." },
+            "sublimation": { phonetic: "/ˌsʌblɪˈmeɪʃn/", pos: "danh từ (n)", meaning: "sự thăng hoa (chuyển trực tiếp từ rắn sang khí)", example: "This process is possible due to a phenomenon called sublimation." },
+            "vapour": { phonetic: "/ˈveɪpə(r)/", pos: "danh từ (n)", meaning: "hơi nước, thể hơi", example: "Solid water (ice) is converted directly into water vapour." },
+            "chamber": { phonetic: "/ˈtʃeɪmbə(r)/", pos: "danh từ (n)", meaning: "buồng kín, khoang chứa (trong máy móc)", example: "The material is placed inside a freeze-drying chamber." },
+            "coil": { phonetic: "/kɔɪl/", pos: "danh từ (n)", meaning: "ống xoắn, cuộn dây xoắn", example: "Connected to a freezing coil and a refrigerator compressor." },
+            "compressor": { phonetic: "/kəmˈpresə(r)/", pos: "danh từ (n)", meaning: "máy nén (khí/lạnh)", example: "The compressor lowers the temperature inside." },
+            "vacuum": { phonetic: "/ˈvækjuːm/", pos: "danh từ (n)", meaning: "chân không (vacuum pump: máy bơm chân không)", example: "A vacuum pump removes air from the chamber." },
+            "shelves": { phonetic: "/ʃelvz/", pos: "danh từ số nhiều (n)", meaning: "các khay, giá đỡ, kệ", example: "Heating units supply heat to the shelves that hold the material." },
+            "condenses": { phonetic: "/kənˈdensɪz/", pos: "động từ (v)", meaning: "ngưng tụ", example: "Water vapour passes the freezing coil, where it condenses back into solid ice." },
+            "deteriorating": { phonetic: "/dɪˈtɪəriəreɪtɪŋ/", pos: "động từ (V-ing)", meaning: "biến chất, xuống cấp, hư hỏng", example: "Stored for years without deteriorating." },
+            "altitudes": { phonetic: "/ˈæltɪtjuːdz/", pos: "danh từ số nhiều (n)", meaning: "độ cao (so với mực nước biển)", example: "Low air pressure found at high altitudes in the Andes." }
+        };
+
+        let currentSpokenWord = "";
+
+        function initDictionaryFeature() {
+            const passageContainer = document.getElementById("passageContainer");
+            passageContainer.addEventListener("dblclick", (e) => {
+                if (e.target.closest(".en-text-container")) {
+                    handleWordDoubleClick(e);
+                }
+            });
+
+            document.addEventListener("mousedown", (e) => {
+                const popup = document.getElementById("dictPopup");
+                if (!popup.contains(e.target)) {
+                    closeDictPopup();
+                }
+            });
+        }
+
+        async function handleWordDoubleClick(e) {
+            const selection = window.getSelection();
+            let selectedText = selection.toString().trim();
+            selectedText = selectedText.replace(/^[^a-zA-Z-]+|[^a-zA-Z-]+$/g, "");
+            
+            if (!selectedText || selectedText.includes(" ") || selectedText.length < 2) {
+                return;
+            }
+
+            const lowerWord = selectedText.toLowerCase();
+            currentSpokenWord = selectedText;
+
+            const popup = document.getElementById("dictPopup");
+            const dictWordEl = document.getElementById("dictWord");
+            const dictPhoneticEl = document.getElementById("dictPhonetic");
+            const dictContentEl = document.getElementById("dictContent");
+
+            dictWordEl.textContent = selectedText;
+            dictPhoneticEl.textContent = "";
+            dictContentEl.innerHTML = `
+                <div class="flex items-center gap-2 text-sky-800 py-3">
+                    <svg class="animate-spin h-4 w-4 text-sky-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span>Đang tra cứu từ điển Anh - Việt...</span>
+                </div>
+            `;
+
+            positionPopup(e.clientX, e.clientY);
+            popup.classList.remove("hidden");
+
+            if (localIeltsDict[lowerWord]) {
+                const entry = localIeltsDict[lowerWord];
+                dictPhoneticEl.textContent = entry.phonetic;
+                dictContentEl.innerHTML = `
+                    <div class="inline-block px-2 py-0.5 bg-sky-50 text-sky-900 border border-sky-200 rounded text-xs font-semibold">
+                        ${entry.pos}
+                    </div>
+                    <div class="text-slate-900 font-semibold text-base leading-snug">
+                        ${entry.meaning}
+                    </div>
+                    <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-100 text-xs text-slate-600 italic">
+                        <span class="font-semibold not-italic text-slate-500">Ngữ cảnh:</span> "${entry.example}"
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                const [dictRes, transRes] = await Promise.allSettled([
+                    fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(lowerWord)}`).then(r => r.ok ? r.json() : null),
+                    fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(lowerWord)}&langpair=en|vi`).then(r => r.ok ? r.json() : null)
+                ]);
+
+                let phonetic = "";
+                let pos = "";
+                let enDef = "";
+                let viMeaning = "";
+
+                if (dictRes.status === "fulfilled" && dictRes.value && dictRes.value[0]) {
+                    const data = dictRes.value[0];
+                    phonetic = data.phonetic || (data.phonetics?.find(p => p.text)?.text) || "";
+                    if (data.meanings && data.meanings[0]) {
+                        pos = data.meanings[0].partOfSpeech || "";
+                        enDef = data.meanings[0].definitions?.[0]?.definition || "";
+                    }
+                }
+
+                if (transRes.status === "fulfilled" && transRes.value?.responseData?.translatedText) {
+                    viMeaning = transRes.value.responseData.translatedText;
+                }
+
+                dictPhoneticEl.textContent = phonetic;
+
+                if (viMeaning || enDef) {
+                    dictContentEl.innerHTML = `
+                        ${pos ? `<span class="inline-block px-2 py-0.5 bg-sky-50 text-sky-900 border border-sky-200 rounded text-xs font-semibold">${pos}</span>` : ""}
+                        ${viMeaning ? `<div class="text-slate-900 font-bold text-base leading-snug capitalize">${viMeaning}</div>` : ""}
+                        ${enDef ? `<div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span class="font-semibold text-slate-700">Định nghĩa Anh-Anh:</span> ${enDef}</div>` : ""}
+                    `;
+                } else {
+                    dictContentEl.innerHTML = `<p class="text-slate-500 text-xs">Không tìm thấy định nghĩa cho từ "<strong>${selectedText}</strong>".</p>`;
+                }
+            } catch (err) {
+                dictContentEl.innerHTML = `<p class="text-rose-600 text-xs">Không thể kết nối máy chủ từ điển lúc này. Vui lòng thử lại.</p>`;
+            }
+        }
+
+        function positionPopup(clientX, clientY) {
+            const popup = document.getElementById("dictPopup");
+            const popupWidth = 340;
+            const popupHeight = 220;
+
+            let left = clientX - popupWidth / 2;
+            let top = clientY + 16;
+
+            if (left < 12) left = 12;
+            if (left + popupWidth > window.innerWidth - 12) {
+                left = window.innerWidth - popupWidth - 12;
+            }
+            if (top + popupHeight > window.innerHeight - 12) {
+                top = clientY - popupHeight - 16;
+            }
+
+            popup.style.left = `${left}px`;
+            popup.style.top = `${Math.max(12, top)}px`;
+        }
+
+        function closeDictPopup() {
+            document.getElementById("dictPopup").classList.add("hidden");
+        }
+
+        function speakWord() {
+            if (!currentSpokenWord || !("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(currentSpokenWord);
+            utterance.lang = "en-US";
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>
